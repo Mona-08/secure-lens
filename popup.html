@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure Lens</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="brand-wrapper">
+      <img src="icons/icon48.png" alt="Logo" class="app-icon" />
+      <div class="brand-info">
+        <h1>Secure Lens</h1>
+        <span>Zero-Knowledge Defense v2.0</span>
+      </div>
+    </div>
+    <span class="privacy-pill">🔒 Local ML</span>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-overview">Overview</button>
+    <button class="tab-btn" data-tab="tab-inspector">Threat Inspector</button>
+    <button class="tab-btn" data-tab="tab-settings">Modes & Intel</button>
+  </div>
+
+  <!-- Tab 1: Overview -->
+  <div id="tab-overview" class="tab-content active">
+    <!-- Risk Gauge Card -->
+    <div class="gauge-container">
+      <div class="gauge-circle" id="gaugeCircle">
+        <div class="gauge-inner">
+          <span class="gauge-score" id="riskScore">--</span>
+          <span class="gauge-label">Threat Index</span>
+        </div>
+      </div>
+      <div class="gauge-details">
+        <h2 id="statusHeadline">Analyzing Page...</h2>
+        <p id="statusSubtext">Evaluating runtime DOM, visual signatures, and domain integrity.</p>
+      </div>
+    </div>
+
+    <!-- 4 Sub-Score Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-header">
+          <span>Behavioral DOM</span>
+          <span id="metric-behavior-val">0%</span>
+        </div>
+        <div class="metric-bar-bg">
+          <div class="metric-bar-fill" id="metric-behavior-bar"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span>Visual / Favicon</span>
+          <span id="metric-image-val">0%</span>
+        </div>
+        <div class="metric-bar-bg">
+          <div class="metric-bar-fill" id="metric-image-bar"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span>Local ML Intent</span>
+          <span id="metric-text-val">0%</span>
+        </div>
+        <div class="metric-bar-bg">
+          <div class="metric-bar-fill" id="metric-text-bar"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span>Domain Forensics</span>
+          <span id="metric-domain-val">0%</span>
+        </div>
+        <div class="metric-bar-bg">
+          <div class="metric-bar-fill" id="metric-domain-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contextual Insights / Findings Section -->
+    <div class="section-title">
+      <span>Actionable Risk Breakdown</span>
+      <span id="findingsCount" style="font-size: 10px; color: var(--accent-blue);">0 Findings</span>
+    </div>
+    
+    <div class="findings-list" id="findingsContainer">
+      <div class="empty-findings">Scanning page for behavioral and visual anomalies...</div>
+    </div>
+
+    <button id="rescanBtn" class="action-btn">
+      🔄 Re-Scan Current Page
+    </button>
+  </div>
+
+  <!-- Tab 2: Threat Inspector -->
+  <div id="tab-inspector" class="tab-content">
+    <!-- Form Destinations Card -->
+    <div class="inspector-card">
+      <h3>📋 Credential & Form Destinations</h3>
+      <div id="inspectorForms">
+        <div class="inspector-row">
+          <span class="inspector-label">Forms on page:</span>
+          <span class="inspector-val" id="insp-form-count">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Domain Forensics Card -->
+    <div class="inspector-card">
+      <h3>🌐 Host & Protocol Forensics</h3>
+      <div class="inspector-row">
+        <span class="inspector-label">Hostname:</span>
+        <span class="inspector-val code-pill" id="insp-host">--</span>
+      </div>
+      <div class="inspector-row">
+        <span class="inspector-label">Protocol:</span>
+        <span class="inspector-val" id="insp-proto">--</span>
+      </div>
+      <div class="inspector-row">
+        <span class="inspector-label">WHOIS Age:</span>
+        <span class="inspector-val" id="insp-whois">--</span>
+      </div>
+      <div class="inspector-row">
+        <span class="inspector-label">IDN / Homoglyphs:</span>
+        <span class="inspector-val" id="insp-homoglyph">Clean</span>
+      </div>
+    </div>
+
+    <!-- Visual Identity Card -->
+    <div class="inspector-card">
+      <h3>🎨 Visual Brand Identity</h3>
+      <div class="inspector-row">
+        <span class="inspector-label">Impersonation Target:</span>
+        <span class="inspector-val" id="insp-brand-target">None Detected</span>
+      </div>
+      <div class="inspector-row">
+        <span class="inspector-label">Favicon Perceptual Match:</span>
+        <span class="inspector-val" id="insp-favicon-match">Verified Domain</span>
+      </div>
+    </div>
+
+    <!-- Active Script Origins Card -->
+    <div class="inspector-card">
+      <h3>📜 Active Script Origins</h3>
+      <div class="inspector-row">
+        <span class="inspector-label">Third-party scripts:</span>
+        <span class="inspector-val" id="insp-script-count">0</span>
+      </div>
+      <div id="insp-script-list" style="margin-top: 6px; font-size: 11px; color: var(--text-muted);">
+        None
+      </div>
+    </div>
+
+    <!-- Local ML Classification Card -->
+    <div class="inspector-card">
+      <h3>🧠 Client-Side ML Semantic Vectors</h3>
+      <div class="inspector-row">
+        <span class="inspector-label">Primary Intent:</span>
+        <span class="inspector-val" id="insp-nlp-intent">Neutral</span>
+      </div>
+      <div class="inspector-row">
+        <span class="inspector-label">Execution Engine:</span>
+        <span class="inspector-val" style="color: var(--risk-safe);">100% In-Browser WASM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Modes & Intel -->
+  <div id="tab-settings" class="tab-content">
+    <div class="setting-group">
+      <div class="setting-title">🛡️ Protection Profile</div>
+      <div class="profile-options">
+        <label class="profile-item">
+          <input type="radio" name="protectionProfile" value="strict" />
+          <div class="profile-text">
+            <strong>Strict Protection</strong>
+            <span>Aggressive warnings on newly registered domains & unverified forms.</span>
+          </div>
+        </label>
+
+        <label class="profile-item">
+          <input type="radio" name="protectionProfile" value="balanced" checked />
+          <div class="profile-text">
+            <strong>Balanced Mode (Recommended)</strong>
+            <span>Smart heuristic balancing for everyday browsing safety.</span>
+          </div>
+        </label>
+
+        <label class="profile-item">
+          <input type="radio" name="protectionProfile" value="developer" />
+          <div class="profile-text">
+            <strong>Developer Mode</strong>
+            <span>Bypasses localhost & internal IP warnings with full debug logs.</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <div class="setting-title">⚙️ Security Toggles</div>
+      <div class="toggle-row">
+        <span>Full-Screen Warning Overlay</span>
+        <input type="checkbox" id="settingShowOverlay" checked />
+      </div>
+      <div class="toggle-row">
+        <span>Strict Offline Privacy Mode</span>
+        <input type="checkbox" id="settingOfflineOnly" />
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <div class="setting-title">📡 Community Threat Intelligence</div>
+      <p style="font-size: 11px; color: var(--text-muted); margin: 0 0 8px;">
+        Contribute to the decentralized security loop. URLs are automatically stripped of sensitive query parameters before queuing.
+      </p>
+      <div class="btn-row">
+        <button id="btnReportPhish" class="btn-secondary btn-danger">🚨 Report Phish</button>
+        <button id="btnReportSafe" class="btn-secondary">✅ Report False Alarm</button>
+      </div>
+      <div id="reportToast" class="toast">Feedback submitted anonymously!</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
